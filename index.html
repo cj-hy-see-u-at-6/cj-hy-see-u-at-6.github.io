@@ -8,7 +8,53 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; connect-src 'self' https://kapi.kakao.com; object-src 'none'; base-uri 'none'; frame-src 'self' https://www.google.com/maps kakaolink:; form-action https://sharer.kakao.com https://accounts.kakao.com">
 <title>초대장</title>
 <link rel="icon" href="data:,">
-<style>body{margin:0;background:#fafaf9;color:#455956}#cover{min-height:90svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:1.5rem;font-family:system-ui,sans-serif}#cover h1{font:normal 2rem serif;margin:0}#cover p{line-height:1.7}</style>
+<style>
+  body { margin: 0; }
+  #cover {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 2rem;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    background: #faf9f7;
+    color: #354841;
+  }
+  #cover h1 {
+    margin: 0;
+    font: 400 clamp(1.7rem, 7vw, 2.1rem)/1.45 "AppleMyungjo", "Batang", "Noto Serif CJK KR", serif;
+    letter-spacing: -.055em;
+  }
+  #cover p { margin: .65rem 0 0; color: #59655f; font: 400 .94rem/1.7 system-ui, sans-serif; word-break: keep-all; }
+  #cover .dial { display: none; }
+  #cover.opening .dial { display: block; width: 7rem; height: 7rem; margin: 0 0 1.65rem; }
+  #cover .minute, #cover .hour { transform-box: view-box; transform-origin: 50% 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    #cover.opening .minute { animation: invitation-minute 1.4s cubic-bezier(.3,.03,.2,1) both; }
+    #cover.opening .hour { animation: invitation-hour 1.4s cubic-bezier(.3,.03,.2,1) both; }
+    @keyframes invitation-minute { from { transform: rotate(-72deg); } to { transform: rotate(0); } }
+    @keyframes invitation-hour { from { transform: rotate(-6deg); } to { transform: rotate(0); } }
+  }
+</style>
 </head>
-<body><main id="cover"><h1>초대장</h1><p role="status">전달받으신 초대 링크를 열어 주세요.</p></main><script src="open.js"></script></body>
+<body>
+  <main id="cover">
+    <svg class="dial" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <circle cx="60" cy="60" r="54" fill="#fffdf9" stroke="#909c91"/>
+      <circle cx="60" cy="60" r="49" fill="none" stroke="#a0aba0" stroke-width="2" pathLength="60" stroke-dasharray=".18 .82" transform="rotate(-90 60 60)"/>
+      <g fill="#354841" font-family="Georgia, serif" font-size="15" text-anchor="middle">
+        <text x="60" y="30">12</text><text x="96" y="65">3</text>
+        <text x="60" y="101">6</text><text x="24" y="65">9</text>
+      </g>
+      <path class="hour" d="M58 59 Q60 53 62 59 L60 86 Z" fill="#354841"/>
+      <path class="minute" d="M60 65 L60 35" fill="none" stroke="#354841" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M60 63.6 C57.8 62 55.6 60.6 55.6 58.6 C55.6 56.5 58.4 55.4 60 57.6 C61.6 55.4 64.4 56.5 64.4 58.6 C64.4 60.6 62.2 62 60 63.6Z" fill="#ac5b65"/>
+    </svg>
+    <h1>초대장</h1>
+    <p role="status">전달받으신 초대 링크를 열어 주세요.</p>
+  </main>
+  <script src="open.js"></script>
+</body>
 </html>

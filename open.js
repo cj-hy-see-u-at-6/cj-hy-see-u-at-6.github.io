@@ -7,7 +7,11 @@
     notice.textContent = '초대 링크를 끝까지 복사해 다시 열어 주세요.';
     return;
   }
-  notice.textContent = '초대장을 여는 중이에요…';
+  const cover = document.querySelector('#cover');
+  const heading = cover.querySelector('h1');
+  cover.classList.add('opening');
+  heading.textContent = '여섯 시에 만나요.';
+  notice.textContent = '잠시 후 청첩장이 열려요.';
   try {
     const bytes = Uint8Array.from(atob(fragment.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0));
     const key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);
@@ -59,7 +63,9 @@
       URL.revokeObjectURL(script.src);
     }
   } catch {
-    if (!notice.isConnected) document.body.replaceChildren(notice);
+    cover.classList.remove('opening');
+    heading.textContent = '초대장';
+    if (!cover.isConnected) document.body.replaceChildren(cover);
     notice.textContent = '초대장을 열 수 없어요. 전달받으신 링크 전체로 다시 열어 주세요.';
   }
 })();
