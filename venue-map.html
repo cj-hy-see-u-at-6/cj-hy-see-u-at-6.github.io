@@ -43,6 +43,21 @@ if (params.get('provider') === 'kakao' && params.get('key')) {
     kakao.maps.event.addListener(map, 'tilesloaded', ready);
   });
   document.head.append(script);
+} else if (params.get('provider') === 'naver' && params.get('key')) {
+  window.navermap_authFailure = failed;
+  const script = document.createElement('script');
+  script.referrerPolicy = 'origin';
+  script.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(params.get('key'));
+  script.onerror = failed;
+  script.onload = () => {
+    const center = new naver.maps.LatLng(lat, lng);
+    const map = new naver.maps.Map(mapBox, {
+      center, zoom: 16, scrollWheel: false, zoomControl: true
+    });
+    new naver.maps.Marker({map, position: center, title: '예식장'});
+    naver.maps.Event.once(map, 'tilesloaded', ready);
+  };
+  document.head.append(script);
 } else {
   failed();
 }
