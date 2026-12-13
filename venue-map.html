@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="origin">
+<title>예식장 지도</title>
+<style>
+html, body, #map { height: 100%; margin: 0; }
+body { background: #edf1f1; color: #41514b; font: 15px system-ui, sans-serif; }
+#status { position: absolute; inset: 0; display: grid; align-content: center; text-align: center; padding: 1rem; pointer-events: none; }
+#status[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="map" aria-label="예식장 위치"></div>
+<div id="status" role="status">지도를 불러오는 중이에요…</div>
+<script>
+const params = new URLSearchParams(location.hash.slice(1));
+const lat = Number(params.get('lat'));
+const lng = Number(params.get('lng'));
+const mapBox = document.querySelector('#map');
+const statusBox = document.querySelector('#status');
+function failed() {
+  statusBox.hidden = false;
+  statusBox.textContent = '지도를 불러오지 못했어요. 아래의 크게 보기를 눌러 주세요.';
+}
+const timeout = setTimeout(failed, 12000);
+function ready() {
+  clearTimeout(timeout);
+  statusBox.hidden = true;
+}
+if (params.get('provider') === 'kakao' && params.get('key')) {
+  const script = document.createElement('script');
+  script.src = 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=' + encodeURIComponent(params.get('key'));
+  script.referrerPolicy = 'origin';
+  script.onerror = failed;
+  script.onload = () => kakao.maps.load(() => {
+    const center = new kakao.maps.LatLng(lat, lng);
+    const map = new kakao.maps.Map(mapBox, {center, level: 4, scrollwheel: false});
+    new kakao.maps.Marker({map, position: center, title: '예식장'});
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    kakao.maps.event.addListener(map, 'tilesloaded', ready);
+  });
+  document.head.append(script);
+} else {
+  failed();
+}
+</script>
+</body>
+</html>
