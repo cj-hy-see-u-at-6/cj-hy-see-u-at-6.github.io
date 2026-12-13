@@ -1,4 +1,8 @@
 (async () => {
+  if (new URLSearchParams(location.search).get('view') === 'map') {
+    location.replace('https://map.kakao.com/link/search/' + encodeURIComponent('세빛섬 플로팅아일랜드'));
+    return;
+  }
   window.addEventListener('hashchange', () => location.reload(), {once:true});
   const notice = document.querySelector('[role="status"]');
   const fragment = new URLSearchParams(location.hash.slice(1)).get('k');
