@@ -14,8 +14,8 @@
   const cover = document.querySelector('#cover');
   const heading = cover.querySelector('h1');
   cover.classList.add('opening');
-  heading.textContent = '여섯 시에 만나요.';
-  notice.textContent = '잠시 후 청첩장이 열려요.';
+  heading.textContent = '저희, 결혼합니다.';
+  notice.textContent = '잠시 후 청첩장이 펼쳐져요.';
   try {
     const bytes = Uint8Array.from(atob(fragment.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0));
     const key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);

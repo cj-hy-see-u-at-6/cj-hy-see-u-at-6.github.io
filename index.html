@@ -14,43 +14,56 @@
     box-sizing: border-box;
     min-height: 100vh;
     min-height: 100svh;
-    padding: 2rem;
+    padding: 2rem 1.25rem;
     display: grid;
     align-content: center;
     justify-items: center;
     text-align: center;
     background: #faf9f7;
-    color: #354841;
+    color: #39483e;
   }
-  #cover h1 {
-    margin: 0;
-    font: 400 clamp(1.7rem, 7vw, 2.1rem)/1.45 "AppleMyungjo", "Batang", "Noto Serif CJK KR", serif;
-    letter-spacing: -.055em;
-  }
-  #cover p { margin: .65rem 0 0; color: #59655f; font: 400 .94rem/1.7 system-ui, sans-serif; word-break: keep-all; }
-  #cover .dial { display: none; }
-  #cover.opening .dial { display: block; width: 7rem; height: 7rem; margin: 0 0 1.65rem; }
-  #cover .minute, #cover .hour { transform-box: view-box; transform-origin: 50% 50%; }
+  #cover .wedding-envelope { display: none; }
+  #cover.opening .wedding-envelope { display: block; width: min(67vw, 17rem); margin-bottom: 1rem; overflow: visible; }
+  #cover h1 { margin: 0; font: 400 clamp(1.7rem, 7vw, 2.1rem)/1.5 "AppleMyungjo", "Batang", serif; letter-spacing: -.045em; }
+  #cover p { margin: .55rem 0 0; color: #666c65; font: 400 .94rem/1.7 system-ui, sans-serif; word-break: keep-all; }
   @media (prefers-reduced-motion: no-preference) {
-    #cover.opening .minute { animation: invitation-minute 1.4s cubic-bezier(.3,.03,.2,1) both; }
-    #cover.opening .hour { animation: invitation-hour 1.4s cubic-bezier(.3,.03,.2,1) both; }
-    @keyframes invitation-minute { from { transform: rotate(-72deg); } to { transform: rotate(0); } }
-    @keyframes invitation-hour { from { transform: rotate(-6deg); } to { transform: rotate(0); } }
+    #cover.opening .enclosure { animation: draw-letter .95s cubic-bezier(.22,.72,.28,1) both; }
+    @keyframes draw-letter { from { transform: translateY(27px); } to { transform: translateY(0); } }
   }
 </style>
 </head>
 <body>
   <main id="cover">
-    <svg class="dial" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-      <circle cx="60" cy="60" r="54" fill="#fffdf9" stroke="#909c91"/>
-      <circle cx="60" cy="60" r="49" fill="none" stroke="#a0aba0" stroke-width="2" pathLength="60" stroke-dasharray=".18 .82" transform="rotate(-90 60 60)"/>
-      <g fill="#354841" font-family="Georgia, serif" font-size="15" text-anchor="middle">
-        <text x="60" y="30">12</text><text x="96" y="65">3</text>
-        <text x="60" y="101">6</text><text x="24" y="65">9</text>
+    <svg class="wedding-envelope" viewBox="0 0 300 245" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="env-back" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#87998e"/><stop offset="1" stop-color="#b9c4b8"/></linearGradient>
+        <linearGradient id="env-fold" x2=".85" y2="1"><stop stop-color="#d6ded2"/><stop offset="1" stop-color="#acbdae"/></linearGradient>
+        <linearGradient id="env-paper" x2=".25" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#efede7"/></linearGradient>
+      </defs>
+      <g transform="rotate(-6 150 130)">
+        <path d="M46 98 140 33 Q149 26 158 32 L254 98 V211 H46Z" fill="url(#env-back)" stroke="#94a497"/>
+        <path d="m54 98 88-59q7-5 14 0l90 60" fill="none" stroke="#dfe5d9"/>
+        <g class="enclosure">
+          <rect x="70" y="33" width="164" height="152" rx="2" fill="#819183" opacity=".22" transform="translate(1 3)"/>
+          <rect x="70" y="33" width="164" height="152" rx="2" fill="url(#env-paper)" stroke="#d8d5c8"/>
+          <rect x="77" y="40" width="150" height="138" rx="1" fill="none" stroke="#c5b9a0" stroke-width=".8"/>
+          <g fill="none" stroke-width="2.4">
+            <ellipse cx="144" cy="80" rx="13" ry="16" transform="rotate(-32 144 80)" stroke="#92754c"/>
+            <ellipse cx="161" cy="81" rx="13" ry="16" transform="rotate(34 161 81)" stroke="#b59a69"/>
+            <path d="m138 62 4-5 5 4-4 6Z" fill="#fffcf4" stroke="#92754c" stroke-width="1.2"/>
+          </g>
+          <path d="M133 108h38m-29 5h21" stroke="#c6b9a5" stroke-linecap="round"/>
+        </g>
+        <path d="M46 98 150 160 254 98 V208 Q254 212 250 212 H50 Q46 212 46 208Z" fill="url(#env-fold)" stroke="#a1b0a3"/>
+        <path d="m47 211 91-64q12-9 24 0l91 64" fill="#c5d0c2" stroke="#afbdaf" stroke-width="1.1"/>
+        <path d="m48 100 92 55m20 0 92-55" stroke="#e6eae0" fill="none"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M47 183q61-4 110-1 56 1 96-5" stroke="#a77b81" stroke-width="3.3"/>
+          <path d="M159 182c-32-2-51-24-35-24 12 0 26 12 35 24Zm0 0c13-14 30-25 36-21 11 10-16 23-36 21Z" stroke="#a36c75" stroke-width="3.4"/>
+          <path d="M158 183c-11 5-17 19-34 21m36-21c5 12 17 13 22 27" stroke="#9a636e" stroke-width="3.5"/>
+          <path d="m156 181 5 2" stroke="#824d59" stroke-width="5"/>
+        </g>
       </g>
-      <path class="hour" d="M58 59 Q60 53 62 59 L60 86 Z" fill="#354841"/>
-      <path class="minute" d="M60 65 L60 35" fill="none" stroke="#354841" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M60 63.6 C57.8 62 55.6 60.6 55.6 58.6 C55.6 56.5 58.4 55.4 60 57.6 C61.6 55.4 64.4 56.5 64.4 58.6 C64.4 60.6 62.2 62 60 63.6Z" fill="#ac5b65"/>
     </svg>
     <h1>초대장</h1>
     <p role="status">전달받으신 초대 링크를 열어 주세요.</p>
