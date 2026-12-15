@@ -38,7 +38,6 @@
     const display = async img => {
       try { img.src = await imageUrl(img.dataset.sealed); }
       catch {
-        if (img.alt) img.alt += ' (사진을 불러오려면 새로고침해 주세요)';
         img.dispatchEvent(new Event('error'));
       }
     };
